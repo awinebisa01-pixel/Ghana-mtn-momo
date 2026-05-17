@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoMo Premium Interface</title>
+    <title>MTN MoMo Premium Simulator</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <style>
         :root {
@@ -30,7 +30,7 @@
             min-height: 100vh;
         }
 
-        /* Device Simulator Frame */
+        /* Phone Layout Shell Frame */
         .phone-container {
             width: 390px;
             height: 844px;
@@ -43,7 +43,7 @@
             flex-direction: column;
         }
 
-        /* Header Navigation */
+        /* Header Navigation Styles */
         .app-header {
             background-color: var(--momo-yellow);
             padding: 55px 20px 20px 20px;
@@ -57,6 +57,7 @@
             font-size: 20px;
             color: var(--momo-dark);
             cursor: pointer;
+            visibility: hidden;
         }
 
         .header-title {
@@ -67,19 +68,16 @@
 
         .momo-logo-main {
             position: absolute;
-            right: 20px;
-            top: 50px;
-            width: 45px;
-            height: 45px;
-            background: var(--momo-blue);
-            border-radius: 12px;
+            right: 15px;
+            top: 48px;
+            width: 50px;
+            height: 35px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
-        /* Screen Wrapper */
+        /* Screen Content Controllers */
         .screen-content {
             padding: 20px;
             flex: 1;
@@ -91,7 +89,7 @@
             display: block;
         }
 
-        /* --- DASHBOARD SCREEN --- */
+        /* --- DASHBOARD VIEW --- */
         .balance-card {
             background: var(--card-bg);
             border-radius: 20px;
@@ -118,9 +116,10 @@
         }
 
         .balance-value {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             color: var(--momo-dark);
+            letter-spacing: -0.5px;
         }
 
         .login-meta {
@@ -136,7 +135,7 @@
             margin-bottom: 15px;
         }
 
-        /* Grid Services */
+        /* Services Action Grid */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -181,20 +180,16 @@
             text-align: center;
         }
 
-        /* Promo Banner Section */
         .promo-banner {
             background: linear-gradient(135deg, #022534, #004F71);
             border-radius: 20px;
             padding: 20px;
             color: white;
-            position: relative;
-            overflow: hidden;
         }
 
         .promo-banner h4 {
             font-size: 18px;
             margin-bottom: 5px;
-            font-weight: 700;
         }
 
         .promo-banner p {
@@ -202,7 +197,7 @@
             opacity: 0.8;
         }
 
-        /* --- SEND MONEY FORM SCREEN --- */
+        /* --- TRANSACTION FORM --- */
         .form-group {
             margin-bottom: 18px;
         }
@@ -224,7 +219,13 @@
             gap: 12px;
             font-weight: 700;
             color: var(--momo-dark);
-            margin-bottom: 20px;
+        }
+
+        .network-dot {
+            background: var(--momo-blue);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
         }
 
         .input-wrapper {
@@ -233,7 +234,6 @@
             border: 1px solid #E2E8F0;
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
         }
 
         .input-wrapper input {
@@ -253,7 +253,6 @@
             transform: translateY(-50%);
             color: var(--momo-blue);
             font-size: 18px;
-            cursor: pointer;
         }
 
         .action-button {
@@ -267,15 +266,10 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 30px;
-            transition: background 0.2s;
             box-shadow: 0 6px 16px rgba(255, 204, 0, 0.3);
         }
 
-        .action-button:active {
-            background-color: #E6B800;
-        }
-
-        /* --- DYNAMIC SMS POPUP ALERT --- */
+        /* --- SMS RECEIPT MODAL OVERLAY --- */
         .sms-overlay {
             position: absolute;
             top: 0;
@@ -299,14 +293,14 @@
         }
 
         .sms-bubble {
-            width: 90%;
+            width: 92%;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             border-radius: 20px;
             padding: 18px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            transform: translateY(-50px);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(-40px);
+            transition: transform 0.3s ease;
         }
 
         .sms-overlay.visible .sms-bubble {
@@ -341,7 +335,6 @@
         .sms-title {
             font-size: 13px;
             font-weight: 700;
-            color: #333;
         }
 
         .sms-time {
@@ -350,24 +343,17 @@
         }
 
         .sms-body {
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.45;
             color: #222;
-            font-weight: 500;
-        }
-
-        .sms-body strong {
-            font-weight: 700;
-            color: #000;
         }
 
         .sms-link {
             color: #0066CC;
             text-decoration: none;
-            word-break: break-all;
         }
 
-        /* Bottom Tab Navigator Bar */
+        /* Navigation Footer tab styles */
         .bottom-nav {
             height: 75px;
             background: var(--card-bg);
@@ -405,8 +391,11 @@
         <div class="back-btn" id="headerBackBtn" onclick="navigateTo('dashboard')"><i class="fa-solid fa-arrow-left"></i></div>
         <div class="header-title" id="headerTitle">MoMo</div>
         <div class="momo-logo-main">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 22 2.01 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="#FFCC00"/>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" width="48" height="48">
+              <ellipse cx="50" cy="30" rx="48" ry="28" fill="#FFCC00"/>
+              <ellipse cx="50" cy="30" rx="42" ry="22" fill="none" stroke="#004F71" stroke-width="3.5"/>
+              <text x="50" y="38" font-family="'Arial Black', Impact, sans-serif" font-size="21" font-weight="900" fill="#004F71" text-anchor="middle" letter-spacing="1">MTN</text>
+              <rect x="74" y="24" width="5" height="12" fill="#E31837" transform="rotate(15 74 24)"/>
             </svg>
         </div>
     </header>
@@ -417,7 +406,7 @@
                 <i class="fa-solid fa-mobile-screen"></i> MoMo Balance
             </div>
             <div class="balance-amount-row">
-                <div class="balance-value">GHS 38,905.74</div>
+                <div class="balance-value" id="displayBalanceHolder">GHS 9,000,000.00</div>
                 <div style="color: var(--momo-blue); cursor:pointer;"><i class="fa-solid fa-eye-slash"></i></div>
             </div>
             <div class="login-meta">Last login: 5/17/2026 at 2:05:59 AM</div>
@@ -464,7 +453,7 @@
         <div class="form-group">
             <label class="form-label">Select Network</label>
             <div class="network-selector">
-                <span style="background:var(--momo-blue); width:20px; height:20px; border-radius:50%; display:inline-block;"></span>
+                <div class="network-dot"></div>
                 MTN
             </div>
         </div>
@@ -491,7 +480,7 @@
             </div>
         </div>
 
-        <button class="action-button" onclick="triggerTransaction()">NEXT</button>
+        <button class="action-button" onclick="executeDeductionTransaction()">NEXT</button>
     </div>
 
     <footer class="bottom-nav">
@@ -517,58 +506,9 @@
 </div>
 
 <script>
-    // Pool of names to choose from for random substitution
-    const namesPool = [
-        "ADAM YAKUBU", "KWAME MENSAH", "ABENA OSEI", "BOBBY ANKRAH", 
-        "EMMANUEL TETTEH", "AMMA AGYEMANG", "KOFI ADO", "CHRETIEN ATA"
-    ];
+    // State machine tracks balance data throughout the session scope
+    let globalWalletBalance = 9000000.00;
+    const fixedFeeCharge = 1.50;
 
-    function navigateTo(screenId) {
-        document.querySelectorAll('.screen-content').forEach(screen => {
-            screen.classList.remove('active');
-        });
-        document.getElementById('screen-' + screenId).classList.add('active');
-        
-        const titleElement = document.getElementById('headerTitle');
-        const backBtn = document.getElementById('headerBackBtn');
-        
-        if(screenId === 'send') {
-            titleElement.innerText = "Send MoMo";
-            backBtn.style.visibility = "visible";
-        } else {
-            titleElement.innerText = "MoMo";
-            backBtn.style.visibility = "hidden";
-        }
-    }
-
-    function triggerTransaction() {
-        const inputAmount = document.getElementById('sendAmount').value || "200.00";
-        const inputRef = document.getElementById('sendReference').value || "T.";
-        
-        // Randomize a name from the pool
-        const randomName = namesPool[Math.floor(Math.random() * namesPool.length)];
-        
-        // Generate values simulating real production strings
-        const transactionId = Math.floor(8000000000 + Math.random() * 2000000000);
-        const currentBalance = "38,913.74";
-        
-        // Formulate modern text bubble layout
-        const smsContent = `Payment made for <strong>GHS ${parseFloat(inputAmount).toFixed(2)}</strong> to <strong>${randomName}</strong> Current Balance: GHS ${currentBalance} . Available Balance: GHS ${currentBalance}. Reference: ${inputRef}. Transaction ID: <a href="#" class="sms-link">${transactionId}</a>. Fee charged: GHS1.50 Tax charged: 0. Download the MoMo App for a Faster & Easier Experience. Click here: <a href="#" class="sms-link">https://mtn.gh/momo</a>`;
-        
-        document.getElementById('smsDynamicBody').innerHTML = smsContent;
-        
-        // Display notification
-        document.getElementById('smsNotificationOverlay').classList.add('visible');
-    }
-
-    function dismissNotification() {
-        document.getElementById('smsNotificationOverlay').classList.remove('visible');
-    }
-
-    // Initialize state layout configuration
-    window.onload = function() {
-        navigateTo('dashboard');
-    }
-</script>
-</body>
-</html>
+    // Array repository used to simulate random names for transaction popups
+    const namesPool =
